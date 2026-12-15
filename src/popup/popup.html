@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Profile Media Saver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>X Profile Media Saver</h1>
+        <p class="subtitle" id="active-profile">등록한 X 프로필에서만 자동 저장</p>
+      </div>
+      <label class="switch" title="자동 저장 활성화">
+        <input type="checkbox" id="opt-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="alert" id="permission-alert" hidden>
+      <span>사용자 지정 폴더의 쓰기 권한 재승인이 필요합니다.</span>
+      <div class="alert-actions">
+        <button type="button" id="btn-reauth" class="btn btn-warn">폴더 권한 재승인</button>
+        <button type="button" id="btn-alert-use-downloads" class="btn btn-secondary">기본 폴더로 전환</button>
+      </div>
+    </div>
+
+    <div class="alert" id="download-prompt-alert" hidden>
+      <span>Chrome의 '다운로드 전에 각 파일의 저장 위치 확인' 설정이 켜져 자동 저장이 차단되었습니다.</span>
+      <div class="alert-actions">
+        <button type="button" id="btn-open-chrome-dl-settings" class="btn btn-warn">Chrome 다운로드 설정 열기</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>현재 프로필 자동 저장</h2>
+        <span class="pill" id="profile-track-badge">프로필 아님</span>
+      </div>
+      <p class="hint-text" id="profile-track-hint">버튼을 눌러 프로필을 등록하면 해당 프로필에 한해 미디어를 자동 저장합니다.</p>
+      <button type="button" id="btn-toggle-profile-watch" class="btn btn-primary btn-full" disabled>
+        X 프로필 페이지에서 등록 가능
+      </button>
+      <div class="tracked-block">
+        <div class="tracked-label">기억된 프로필 (<span id="tracked-count">0</span>)</div>
+        <div class="chip-list" id="tracked-profiles-list">
+          <span class="chip-empty">등록된 프로필이 없습니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>필터 설정</h2>
+      <label class="checkbox-row">
+        <input type="checkbox" id="opt-exclude-retweets" />
+        <span><strong>리트윗으로 가져온 미디어 제외</strong></span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="opt-include-owner-replies" />
+        <span>프로필 주인의 댓글(답글) 미디어 포함</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="opt-include-videos" />
+        <span>동영상 / GIF 포함 (최고 화질 MP4)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="opt-show-hud" />
+        <span>프로필 화면 우측 하단 HUD 표시</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>저장 위치</h2>
+        <span class="pill" id="storage-mode-badge">기본 다운로드 폴더</span>
+      </div>
+      <p class="path-preview" id="storage-path-preview">다운로드/XProfileMediaSaver/&lt;계정명&gt;/</p>
+      <div class="btn-row">
+        <button type="button" id="btn-open-options" class="btn btn-primary">저장 위치 지정 / 설정</button>
+        <button type="button" id="btn-open-downloads" class="btn btn-secondary">다운로드 폴더 열기</button>
+        <button type="button" id="btn-reset-default" class="btn btn-secondary" hidden>기본값 복원</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>저장 현황</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-total-db">0</div>
+          <div class="stat-lbl">누적 저장</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-session-saved">0</div>
+          <div class="stat-lbl">이번 세션 저장</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-unsaved">0</div>
+          <div class="stat-lbl">미저장 (인식됨)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="unsaved-card" hidden>
+      <div class="card-head">
+        <h2>미저장 파일 추적 (<span id="unsaved-list-count">0</span>)</h2>
+        <button type="button" id="btn-retry-unsaved" class="link-btn">다시 시도</button>
+      </div>
+      <ul class="unsaved-list" id="unsaved-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>최근 저장 기록</h2>
+        <button type="button" id="btn-manage-history" class="link-btn">이력 관리</button>
+      </div>
+      <ul class="recent-list" id="recent-list">
+        <li class="empty">아직 저장된 미디어가 없습니다.</li>
+      </ul>
+    </section>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

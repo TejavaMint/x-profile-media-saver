@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Profile Media Saver - 설정</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="top-header">
+      <h1>X Profile Media Saver 설정</h1>
+      <p>저장 위치, 폴더명, 파일명 규칙 및 중복 방지 이력을 관리합니다.</p>
+    </header>
+
+    <div class="reauth-banner" id="reauth-banner" hidden>
+      <div>
+        <strong>폴더 쓰기 권한 재승인이 필요합니다.</strong>
+        <p>브라우저 정책상 탭이 모두 닫히거나 재시작되면 사용자 지정 폴더 권한이 초기화됩니다. 아래 버튼을 눌러 권한을 다시 허용하거나 기본 다운로드 폴더로 전환하세요.</p>
+        <p class="reauth-feedback" id="reauth-feedback" hidden></p>
+      </div>
+      <div class="reauth-actions">
+        <button type="button" id="btn-reauth-banner" class="btn btn-warn">권한 다시 허용하기</button>
+        <button type="button" id="btn-switch-downloads-banner" class="btn btn-secondary">기본 다운로드 폴더로 전환</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. 저장 위치 설정</h2>
+      <div class="radio-group">
+        <label class="radio-card">
+          <input type="radio" name="storageMode" value="downloads" id="mode-downloads" />
+          <div>
+            <strong>기본 다운로드 폴더 (권장)</strong>
+            <p class="desc">Chrome 기본 다운로드 폴더 아래에 <code>&lt;프로그램명&gt;/&lt;계정명&gt;/</code> 구조로 자동 저장합니다.</p>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="storageMode" value="custom_folder" id="mode-custom" />
+          <div>
+            <strong>사용자 지정 폴더 (PC 임의 위치)</strong>
+            <p class="desc">원하는 폴더를 선택하면 해당 폴더 아래에 <code>&lt;프로그램명&gt;/&lt;계정명&gt;/</code> 구조로 저장합니다.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="custom-box" id="custom-folder-box">
+        <div class="row-between">
+          <div>
+            <span class="label">선택된 폴더:</span>
+            <strong id="custom-dir-name">선택되지 않음</strong>
+            <span class="perm-pill" id="custom-perm-status">확인 중</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-pick-folder" class="btn btn-primary">폴더 선택...</button>
+            <button type="button" id="btn-reauth-folder" class="btn btn-warn" hidden>권한 재허용</button>
+            <button type="button" id="btn-test-write" class="btn btn-secondary">쓰기 테스트</button>
+            <button type="button" id="btn-chrome-download-settings" class="btn btn-secondary">Chrome 다운로드 위치 설정</button>
+          </div>
+        </div>
+        <p class="hint" id="folder-feedback"></p>
+        <p class="folder-tip">
+          안내: Chrome 보안 정책상 사용자 지정 폴더는 확장프로그램이 임의로 자동 승인할 수 없습니다. 권한 팝업이 뜰 때 <strong>"매 방문 시 허용"</strong>을 선택해야 탭을 닫아도 권한이 유지됩니다. 매번 권한창이 뜨는 것을 원치 않으시면 <strong>기본 다운로드 폴더 (권장)</strong>를 선택한 뒤 <code>Chrome 다운로드 위치 설정</code>에서 원하는 경로를 지정하세요.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 폴더 및 파일명 규칙</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>프로그램 폴더명</span>
+          <input type="text" id="input-program-folder" placeholder="XProfileMediaSaver" />
+        </label>
+
+        <label class="field">
+          <span>시간 구분자 (Windows 파일명 호환)</span>
+          <select id="select-time-sep">
+            <option value="-">하이픈 (-): 11-11-11 (기본 권장)</option>
+            <option value=".">점 (.): 11.11.11</option>
+            <option value="：">전각 콜론 (：): 11：11：11</option>
+          </select>
+          <small class="desc">Windows에서는 파일명에 일반 콜론(:)을 사용할 수 없어 안전한 문자로 저장합니다.</small>
+        </label>
+
+        <label class="field">
+          <span>피드 글(본문) 최대 글자 수</span>
+          <input type="number" id="input-max-caption" min="0" max="140" value="60" />
+        </label>
+
+        <label class="field">
+          <span>자동 스크롤 간격 (ms)</span>
+          <input type="number" id="input-scroll-interval" min="600" max="10000" step="100" value="1400" />
+        </label>
+      </div>
+
+      <div class="checkbox-stack">
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-exclude-retweets" />
+          <span>리트윗으로 가져온 미디어 제외</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-include-owner-replies" />
+          <span>프로필 주인의 댓글(답글) 미디어 포함</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-include-videos" />
+          <span>동영상 / GIF 포함 (최고 화질 MP4)</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-show-hud" />
+          <span>프로필 화면 HUD 표시</span>
+        </label>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">저장 경로 &amp; 파일명 미리보기</div>
+        <div class="preview-code" id="preview-single"></div>
+        <div class="preview-code" id="preview-multi"></div>
+      </div>
+
+      <div class="actions-right">
+        <span class="save-msg" id="save-status-msg"></span>
+        <button type="button" id="btn-save-settings" class="btn btn-primary">설정 저장</button>
+      </div>
+    </section>
+
+    <section class="card" id="history">
+      <div class="row-between">
+        <h2>3. 중복 방지 저장 이력</h2>
+        <button type="button" id="btn-clear-all-history" class="btn btn-danger">전체 이력 초기화</button>
+      </div>
+      <p class="desc">이미 저장된 미디어는 다시 프로필에 들어가도 재다운로드하지 않습니다. 특정 계정을 다시 받고 싶다면 해당 계정의 이력만 초기화할 수 있습니다.</p>
+      <div class="history-list" id="history-list">
+        <div class="empty">저장된 이력이 없습니다.</div>
+      </div>
+    </section>
+
+    <section class="card" id="tracked-profiles">
+      <h2>4. 자동 저장 등록된 프로필</h2>
+      <p class="desc">팝업창에서 등록해 둔 프로필 목록입니다. 등록된 프로필에 들어갈 때만 미디어를 자동으로 저장합니다.</p>
+      <div class="history-list" id="options-tracked-list">
+        <div class="empty">등록된 프로필이 없습니다.</div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

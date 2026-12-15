@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Profile Media Saver</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1419;
+      --card: #16181c;
+      --border: #2f3336;
+      --text: #e7e9ea;
+      --muted: #8b98a5;
+      --accent: #1d9bf0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #d6dbdf;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    a.secondary {
+      background: #272c30;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    a.btn:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>X Profile Media Saver</h1>
+      <p>
+        기억한 X(Twitter) 프로필 페이지의 사진 원본, GIF, 최고 화질 MP4 동영상을 자동으로 정리·저장하는
+        Chrome Manifest V3 확장프로그램입니다.
+      </p>
+      <p class="sub">
+        Chrome MV3 extension to automatically save original photos, GIFs, and highest-quality videos from remembered X (Twitter) profiles.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/TejavaMint/x-profile-media-saver/releases/latest">최신 릴리즈 ZIP 다운로드</a>
+        <a class="btn secondary" href="https://github.com/TejavaMint/x-profile-media-saver">GitHub 저장소 보기</a>
+        <a class="btn secondary" href="./privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
